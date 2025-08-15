@@ -7,19 +7,14 @@ alias histg="history | grep"
 alias myip="curl http://ipecho.net/plain; echo"
 alias dpkg="sudo dpkg -i "
 alias gstat="git status"
-alias launch-clinica-em="gnome-terminal -- bash -c 'run-gm'"
-alias launch-clinica-structure="cd ~/Work/Clinica && code . && sleep 15 && npx react-native run-android"
-alias launch-clinica-rn-server="gnome-terminal -- sh -c 'cd ~/Work/Clinica && npx react-native start'"
+alias gclone="git clone"
+alias gstash="git stash"
+alias gbranch="git branch"
+alias tedit="xdg-open"
 
 mcd () {
     mkdir $1
     cd $1
-}
-
-function clinica() {
-	gnome-terminal -- bash -c '~/genymotion/player --vm-name "6.4 inch screen with android 11"'
-	launch-clinica-rn-server
-	launch-clinica-structure
 }
 
 function gcommit() {
@@ -28,8 +23,14 @@ function gcommit() {
 }
 
 function gpush() {
-    gcommit $1
+    git add .
+    git commit -m "$1"
     git push origin $2
+}
+
+function gpullpush() {
+    git pull origin $2
+    gpush "$1" $2
 }
 
 function extract {
